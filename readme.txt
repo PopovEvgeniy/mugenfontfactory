@@ -1,6 +1,6 @@
                                 MUGEN FONT FACTORY
 
-                                  Version 2.2.9
+                                  Version 2.2.9.1
 
                          This software was made by Popov Evgeniy Alekseyevich
 
@@ -33,7 +33,7 @@ Version history.
 2.0.9: The source code has been adapted to the new version of Lazarus.
 2.1: The program has been adapted to the new version of FNT RECONSTRUCTOR.
 2.1.1: The small changes.
-2.1.2: A small bug has been fixed.
+2.1.2: The small bug has been fixed.
 2.1.3: The program has been adapted to the new version of FNT RECONSTRUCTOR.
 2.1.4-2.1.5: The small changes.
 2.1.5.1: The documentation has been updated.
@@ -50,3 +50,4 @@ Version history.
 2.2.5-2.2.6: The program has been adapted to the new version of FNT RECONSTRUCTOR.
 2.2.7-2.2.8: The small changes.
 2.2.9: The program has been adapted to the new version of FNT RECONSTRUCTOR.
+2.2.9.1: The documentation has been updated.
