@@ -1,6 +1,6 @@
                                 MUGEN FONT FACTORY
 
-                                  Version 2.2.9.1
+                                  Version 2.3.2
 
                          This software was made by Popov Evgeniy Alekseyevich
 
@@ -16,12 +16,12 @@ Put the executable file of FNT RECONSTRUCTOR in the MUGEN FONT FACTORY directory
 
 License.
 
-This program is distributed under the GNU GENERAL PUBLIC LICENSE.
+This program is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms.
 
 The source code.
 
 The code is included in the source.zip archive.
-It can be compiled under Lazarus 4.8 or higher.
+It can be compiled under Lazarus 5.0 RC1 or higher.
 
 Version history.
 
@@ -51,3 +51,6 @@ Version history.
 2.2.7-2.2.8: The small changes.
 2.2.9: The program has been adapted to the new version of FNT RECONSTRUCTOR.
 2.2.9.1: The documentation has been updated.
+2.3: The program has been adapted to the new version of FNT RECONSTRUCTOR.
+2.3.1: The user interface has improved.
+2.3.2: The small bug has been fixed.

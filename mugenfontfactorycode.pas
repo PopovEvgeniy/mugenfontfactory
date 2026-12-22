@@ -10,7 +10,7 @@ unit mugenfontfactorycode;
 
 interface
 
-uses Classes, SysUtils, Forms, Controls, Dialogs, ComCtrls, ExtCtrls, StdCtrls, LazFileUtils;
+uses Classes, SysUtils, Forms, Controls, Dialogs, ComCtrls, ExtCtrls, StdCtrls;
 
 type
 
@@ -76,10 +76,10 @@ end;
 
 procedure run_backend_tool(const arguments:string);
 var error:SmallInt;
-var message: array[0..8] of string=('The operation was successfully completed','Cannot open the input file','Cannot create the output file','Cannot read data','Cannot write data','Cannot jump to the target offset','Cannot allocate memory','The invalid format','Cannot get the file size!');
+var message: array[0..14] of string=('The operation was successfully completed','The input file name is empty','The output file name is empty','Cannot open the input file','Cannot create the output file','Cannot close the output file correctly','Cannot read data!','Cannot write data!','Cannot jump to the target offset','Cannot allocate memory','The invalid format','Cannot get the file size!','Cannot rewind the file!','The file is too big','The command-line arguments are invalid!');
 var job,status:string;
 begin
- status:='Cant execute an external program';
+ status:='Cannot execute an external program';
  job:=ExtractFilePath(Application.ExeName)+'fntreconstructor.exe';
  error:=execute_program(job,arguments);
  if error>=0 then
@@ -97,7 +97,7 @@ end;
 procedure compile_font(const configuration:string;const graphic:string;const font:string);
 var target,job:string;
 begin
- target:=ExtractFileNameWithoutExt(font)+'.fnt';
+ target:=ChangeFileExt(font,'.fnt');
  job:=convert_file_name(graphic)+' '+convert_file_name(configuration)+' '+convert_file_name(target);
  run_backend_tool(job);
 end;
@@ -105,7 +105,7 @@ end;
 procedure TMainWindow.window_setup();
 begin
  Application.Title:='MUGEN FONT FACTORY';
- MainWindow.Caption:='MUGEN FONT FACTORY 2.2.9';
+ MainWindow.Caption:='MUGEN FONT FACTORY 2.3.2';
  Self.BorderStyle:=bsDialog;
  Self.Font.Name:=Screen.MenuFont.Name;
  Self.Font.Size:=14;
@@ -119,6 +119,7 @@ begin
  Self.TxtField.Enabled:=False;
  Self.PcxField.Enabled:=False;
  Self.FntField.Enabled:=False;
+ Self.OpenPcxButton.Enabled:=False;
  Self.CompileButton.Enabled:=False;
  Self.DecompileButton.Enabled:=False;
  Self.TxtField.Text:='';
@@ -163,12 +164,12 @@ end;
 
 procedure TMainWindow.TxtFieldChange(Sender: TObject);
 begin
- Self.CompileButton.Enabled:=(Self.TxtField.Text<>'') and (Self.PcxField.Text<>'');
+ Self.OpenPcxButton.Enabled:=Self.TxtField.Text<>'';
 end;
 
 procedure TMainWindow.PcxFieldChange(Sender: TObject);
 begin
- Self.CompileButton.Enabled:=(Self.TxtField.Text<>'') and (Self.PcxField.Text<>'');
+ Self.CompileButton.Enabled:=Self.PcxField.Text<>'';
 end;
 
 procedure TMainWindow.FntFieldChange(Sender: TObject);
